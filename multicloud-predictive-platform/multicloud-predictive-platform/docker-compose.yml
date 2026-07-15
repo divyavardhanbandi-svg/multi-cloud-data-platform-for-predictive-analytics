@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    image: multicloud-predictive-platform:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./models_store:/app/models_store
+    environment:
+      - CLOUD_PROVIDER=${CLOUD_PROVIDER:-local}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
